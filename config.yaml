@@ -1,0 +1,60 @@
+# MVP EPIC — configuração de inicialização
+# Câmeras, terminais, alunos, IA, WhatsApp, Telegram e analíticos são cadastrados e editados NO PAINEL.
+# A seção cadastro_inicial só é lida na primeira execução (banco vazio), para já subir com a escola montada.
+
+servidor:
+  host: 0.0.0.0
+  port: 8000
+  senha_inicial: mvpepic           # senha do painel (troque em Sistema no primeiro acesso)
+  senha_ia_inicial: epic-ia        # senha da área de Inteligência artificial (troque dentro da área)
+
+armazenamento:
+  db: data/epic.db
+  evidencias_dir: data/evidencias  # quadros e trechos de áudio dos alertas (apagados após a retenção)
+
+alunos_csv: data/alunos.csv        # importado na primeira execução; depois use Cadastros > Alunos
+
+# Exemplos de RTSP (use o SUBSTREAM e confira se tem áudio nas salas):
+#   Hikvision:          rtsp://USUARIO:SENHA@IP:554/Streaming/Channels/102
+#   Intelbras / Dahua:  rtsp://USUARIO:SENHA@IP:554/cam/realmonitor?channel=1&subtype=1
+# Senha com @ : / # precisa ir codificada (@ = %40).
+cadastro_inicial:
+  terminais:
+    - {id: term_entrada, nome: Facial entrada, host: "http://192.168.1.201", login: admin, password: admin,
+       sentido: entrada, camera_portao: cam_portao, poll_s: 1}
+    - {id: term_saida, nome: Facial saída, host: "http://192.168.1.202", login: admin, password: admin,
+       sentido: saida, camera_portao: cam_portao, poll_s: 1}
+
+  cameras:
+    - id: cam_portao
+      nome: Portão principal
+      source: rtsp://admin:SENHA@192.168.1.101:554/Streaming/Channels/102
+      fps: 8
+      audio: false
+      analiticos: [linha, aglomeracao, fora_horario]
+      linha: {p1: [0.5, 0.05], p2: [0.5, 0.95], entrada: direita}
+    - {id: cam_sala01, nome: Sala 01, source: "rtsp://admin:SENHA@192.168.1.102:554/Streaming/Channels/102", fps: 4, audio: true,
+       analiticos: [briga, cerco, queda, som_alto, gritaria, ameaca_verbal, palavra_chave, celular]}
+    - {id: cam_sala02, nome: Sala 02, source: "rtsp://admin:SENHA@192.168.1.103:554/Streaming/Channels/102", fps: 4, audio: true,
+       analiticos: [briga, cerco, queda, som_alto, gritaria, ameaca_verbal, palavra_chave, celular]}
+    - {id: cam_sala03, nome: Sala 03, source: "rtsp://admin:SENHA@192.168.1.104:554/Streaming/Channels/102", fps: 4, audio: true,
+       analiticos: [briga, cerco, queda, som_alto, gritaria, ameaca_verbal, palavra_chave, celular]}
+    - {id: cam_sala04, nome: Sala 04, source: "rtsp://admin:SENHA@192.168.1.105:554/Streaming/Channels/102", fps: 4, audio: true,
+       analiticos: [briga, cerco, queda, som_alto, gritaria, ameaca_verbal, palavra_chave, celular]}
+    - {id: cam_sala05, nome: Sala 05, source: "rtsp://admin:SENHA@192.168.1.106:554/Streaming/Channels/102", fps: 4, audio: true,
+       analiticos: [briga, cerco, queda, som_alto, gritaria, ameaca_verbal, palavra_chave, celular]}
+    - {id: cam_sala06, nome: Sala 06, source: "rtsp://admin:SENHA@192.168.1.107:554/Streaming/Channels/102", fps: 4, audio: true,
+       analiticos: [briga, cerco, queda, som_alto, gritaria, ameaca_verbal, palavra_chave, celular]}
+    - {id: cam_corredor_a, nome: Corredor A, source: "rtsp://admin:SENHA@192.168.1.108:554/Streaming/Channels/102", fps: 4, audio: false,
+       analiticos: [briga, cerco, perseguicao, queda, isolamento]}
+    - id: cam_corredor_b
+      nome: Corredor B
+      source: rtsp://admin:SENHA@192.168.1.109:554/Streaming/Channels/102
+      fps: 4
+      audio: false
+      analiticos: [briga, perseguicao, queda, zona_restrita, fumo]
+      zonas:
+        - {nome: Depósito, tipo: restrita, poligono: [[0.70, 0.30], [0.98, 0.30], [0.98, 0.95], [0.70, 0.95]],
+           horarios: "", duracao_s: 5}
+    - {id: cam_patio, nome: Pátio, source: "rtsp://admin:SENHA@192.168.1.110:554/Streaming/Channels/102", fps: 4, audio: false,
+       analiticos: [briga, cerco, perseguicao, queda, aglomeracao, isolamento, fumo, objeto_perigoso]}

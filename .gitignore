@@ -1,0 +1,23 @@
+# Dados da escola: banco (senhas, chaves da IA, token do Telegram, câmeras), vídeos e fotos dos alertas
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Modelos baixados automaticamente (pesados; baixam de novo no primeiro uso)
+*.pt
+*.pth
+*.ts
+*.task
+*.onnx
+modelos/
+runs/
+
+# Sistema
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+*.log
+.env

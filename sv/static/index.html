@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('epic_tema')||'claro'}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVP EPIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/app.css?v=min5">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Principal">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#0B5E72"/><path d="M10 8.5h10M10 15h8M10 21.5h10M10 8.5v13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="22.5" cy="15" r="2" fill="#4FB3C8"/></svg>
+    <span>MVP EPIC</span>
+  </div>
+  <div class="menu" id="menu">
+    <div class="grp">Operação</div>
+    <a href="#alertas" data-p="alertas"><span>Alertas</span><span class="badge hide" id="bAlert"></span></a>
+    <a href="#acesso" data-p="acesso"><span>Entradas e saídas</span><span class="badge hide" id="bAcc"></span></a>
+    <a href="#aovivo" data-p="aovivo"><span>Ao vivo</span></a>
+    <div class="grp">Cadastro</div>
+    <a href="#cameras" data-p="cameras"><span>Câmeras</span></a>
+    <a href="#terminais" data-p="terminais"><span>Terminais</span></a>
+    <a href="#alunos" data-p="alunos"><span>Alunos</span></a>
+    <div class="grp">Ajustes</div>
+    <a href="#ia" data-p="ia"><span>Inteligência artificial</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="protegida por senha"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
+    <a href="#mensageria" data-p="mensageria"><span>Mensagens</span></a>
+    <a href="#geral" data-p="geral"><span>Sistema</span></a>
+  </div>
+  <div class="rodape"><div id="rodape"></div><button id="sair" type="button">Sair</button></div>
+</nav>
+<main id="main"></main>
+</div>
+<div id="modal"></div>
+<script src="/static/app.js?v=min5"></script>
+</body>
+</html>
