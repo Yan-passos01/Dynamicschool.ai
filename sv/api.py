@@ -38,7 +38,7 @@ def _token():
 @app.middleware("http")
 async def auth_mw(request: Request, call_next):
     p = request.url.path
-    if not p.startswith(PUBLIC):
+    if not p.startswith(PUBLIC) and not (p == "/api/logo" and request.method == "GET"):
         tok = request.cookies.get(COOKIE, "")
         if not tok or not hmac.compare_digest(tok, _token()):
             if p.startswith("/api/"):
@@ -117,6 +117,51 @@ def _unique(prefix, exists):
     return prefix
 
 
+# ===================== logo da escola =====================
+def _logo_path():
+    return config.path("data/logo.png")
+
+
+@app.get("/api/logo")
+def logo_get():
+    p = _logo_path()
+    if not p.exists():
+        raise HTTPException(404, "sem logo")
+    return FileResponse(p, media_type="image/png", headers={"Cache-Control": "no-cache"})
+
+
+@app.post("/api/logo")
+async def logo_post(arquivo: UploadFile = File(...)):
+    import cv2
+    import numpy as np
+    dados = await arquivo.read()
+    if len(dados) > 5 * 1024 * 1024:
+        raise HTTPException(400, "Imagem grande demais (máximo 5 MB).")
+    img = cv2.imdecode(np.frombuffer(dados, np.uint8), cv2.IMREAD_UNCHANGED)
+    if img is None:
+        raise HTTPException(400, "Envie uma imagem PNG, JPG ou WEBP.")
+    h, w = img.shape[:2]
+    k = min(1.0, 512 / max(h, w))
+    if k < 1:
+        img = cv2.resize(img, (max(1, int(w * k)), max(1, int(h * k))), interpolation=cv2.INTER_AREA)
+    p = _logo_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(p), img)  # regrava como PNG limpo (sem metadados nem scripts)
+    settings.put("geral", {"logo_v": int(time.time())})
+    db.audit("logo", "logo da escola atualizada")
+    return {"ok": True}
+
+
+@app.delete("/api/logo")
+def logo_del():
+    p = _logo_path()
+    if p.exists():
+        p.unlink()
+    settings.put("geral", {"logo_v": None})
+    db.audit("logo", "logo da escola removida")
+    return {"ok": True}
+
+
 # ===================== catálogo / KPIs =====================
 @app.get("/api/catalog")
 def get_catalog():
@@ -135,7 +180,7 @@ def kpis():
     return {
         "escola": g.get("escola"), "modo_sombra": bool(g.get("modo_sombra", True)),
         "senha_padrao": bool(settings.auth().get("padrao")),
-        "marca": g.get("marca", "dynamicschool.ai"), "video_pre_s": g.get("video_pre_s", 8), "video_pos_s": g.get("video_pos_s", 6), "senha_ia_padrao": bool(settings.auth().get("ia_padrao")),
+        "marca": g.get("marca", "dynamicschool.ai"), "logo_v": g.get("logo_v") if _logo_path().exists() else None, "video_pre_s": g.get("video_pre_s", 8), "video_pos_s": g.get("video_pos_s", 6), "senha_ia_padrao": bool(settings.auth().get("ia_padrao")),
         "ia": bool(ia.get("habilitada")), "ia_chave": bool(ia.get("api_key")),
         "asr": bool(settings.get("asr").get("habilitada")), "whatsapp_modo": wa.get("modo"),
         "mensageria": settings.get("mensageria"), "telegram": telegram.STATUS.get("estado"),

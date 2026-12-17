@@ -5,20 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrar no dynamicschool.ai</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/app.css?v=ds1">
+<link rel="stylesheet" href="/static/app.css?v=ap1">
 </head>
 <body class="login-body">
 <main class="login-card">
-  <div class="logo dark">
-    <svg width="38" height="38" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#0B5E72"/><path d="M9.5 8.5h4.5a6.5 6.5 0 0 1 0 13H9.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>
-    <span>dynamicschool.ai</span>
-  </div>
-  <p class="muted" style="margin:0">Alertas das câmeras e avisos de entrada e saída para as famílias.</p>
+  <div class="login-marca"><img src="/api/logo" alt="Logo da escola" onerror="this.remove()" class="login-logo"><svg id="logoPadrao" width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="var(--marca)"/><path d="M9.5 8.5h4.5a6.5 6.5 0 0 1 0 13H9.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg><h1>dynamicschool.ai</h1></div>
+  <p class="muted login-sub">Entre com a senha do painel.</p>
   <form id="f" class="form">
-    <label class="fld"><span>Senha do painel</span><input type="password" id="senha" autocomplete="current-password" required autofocus></label>
-    <button class="btn pri" type="submit">Entrar no painel</button>
+    <label class="fld"><span class="vh">Senha do painel</span><input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required autofocus></label>
+    <button class="btn pri" type="submit">Entrar</button>
     <p id="erro" class="err" role="alert"></p>
   </form>
 </main>
@@ -29,6 +24,6 @@ document.getElementById("f").onsubmit = async e => {
   if (r.ok) location.href = "/"; else document.getElementById("erro").textContent = "Senha incorreta. Confira com quem instalou o sistema.";
 };
 </script>
-<script src="/static/vivo.js?v=ds1"></script>
+<script src="/static/vivo.js?v=ap1"></script>
 </body>
 </html>

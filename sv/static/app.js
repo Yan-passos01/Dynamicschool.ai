@@ -138,7 +138,7 @@ const PAGES = {};
 async function go() {
   const p = location.hash.slice(1) || "alertas";
   page = PAGES[p] ? p : "alertas";
-  $$("#menu a").forEach(a => { const on = a.dataset.p === page; a.classList.toggle("on", on); on ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"); });
+  $$("#menu a").forEach(a => { const on = a.dataset.p === page || (page === "ia" && a.dataset.p === "geral"); a.classList.toggle("on", on); on ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"); });
   clearInterval(timer);
   await loadKpis();
   $("#main").innerHTML = `<div class="page" id="pg"></div>`;
@@ -153,10 +153,20 @@ async function loadKpis() {
     if (!CAT) CAT = await api("/api/catalog");
     K = await api("/api/kpis");
     const m = K.motor || {};
-    $("#rodape").innerHTML = `<b>${esc(K.escola)}</b><br>${K.cams_online}/${K.cams_total} câmeras, ${K.terminais_online}/${K.terminais} terminais<br>Análise: ${m.quadros_s||0} quadros/s (${esc(m.device)})`;
+    $("#rodape").innerHTML = `${K.cams_online}/${K.cams_total} câmeras, ${K.terminais_online}/${K.terminais} terminais<br>Análise: ${m.quadros_s||0} quadros/s (${esc(m.device)})`;
+    marca();
     const bA = $("#bAlert"); bA.textContent = K.pendentes; bA.classList.toggle("hide", !K.pendentes);
     const bB = $("#bAcc"); bB.textContent = K.acessos_acao; bB.classList.toggle("hide", !K.acessos_acao);
   } catch (e) { console.warn(e); }
+}
+let logoV;
+function marca() {
+  const img = $("#logoEscola"), pad = $("#logoPadrao");
+  $("#nomeEscola").textContent = K.escola || "dynamicschool.ai";
+  if (K.logo_v === logoV) return;
+  logoV = K.logo_v;
+  if (K.logo_v) { img.src = `/api/logo?v=${K.logo_v}`; img.hidden = false; pad.style.display = "none"; }
+  else { img.hidden = true; img.removeAttribute("src"); pad.style.display = ""; }
 }
 const anName = id => (CAT.analytics.find(a => a.id === id) || {}).nome || (CAT.tech[id] || {}).titulo || id;
 
@@ -787,7 +797,7 @@ PAGES.ia = {
     const cams = await api("/api/cameras");
     const counts = {off:0, auto:0, manual:0};
     cams.forEach(cm => Object.entries(cm.analytics||{}).forEach(([k,v]) => { if (v.on && !(CAT.analytics.find(a=>a.id===k)||{}).sem_alerta) counts[v.vlm] = (counts[v.vlm]||0)+1; }));
-    el.innerHTML = header("Inteligência artificial", "Etapa 2: a IA confirma ou descarta o que a heurística disparou, em vídeo e em áudio",
+    el.innerHTML = voltar() + header("Inteligência artificial", "Etapa 2: a IA confirma ou descarta o que a heurística disparou, em vídeo e em áudio",
       `<span class="chip fill">Área desbloqueada por 30 min</span><button class="btn sm" id="i_lock">Bloquear agora</button>`)
       + (st.senha_padrao ? `<div class="banner">A senha desta área ainda é a inicial. Troque no fim da página.</div>` : "") + `
       <section class="card form"><div class="sp"><h2>Conexão</h2><label class="switch"><input type="checkbox" id="i_on" ${c.habilitada?"checked":""}> IA habilitada</label></div>
@@ -842,7 +852,7 @@ PAGES.ia = {
       catch (e) { $("#ip_res").className = "err"; $("#ip_res").textContent = e.message; } };
   },
   lock(el, st) {
-    el.innerHTML = header("Inteligência artificial", "Área protegida por senha própria") + `
+    el.innerHTML = voltar() + header("Inteligência artificial", "Área protegida por senha própria") + `
       <section class="card form" style="max-width:460px"><h2>Área bloqueada</h2>
         <p class="muted" style="margin:0">Digite a senha da área de Inteligência artificial. Ela é diferente da senha do painel e libera a área por 30 minutos.</p>
         <form id="ia_f" class="form"><label class="fld"><span>Senha da IA</span><input type="password" id="ia_pw" autocomplete="off" required></label>
@@ -912,10 +922,26 @@ PAGES.mensageria = {
 };
 
 /* ================= SISTEMA ================= */
+const voltar = () => `<a class="voltar" href="#geral"><svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sistema</a>`;
+const cadeado = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
 PAGES.geral = {
   async mount(el) {
     const [g, m, au] = await Promise.all([api("/api/settings/geral"), api("/api/settings/motor"), api("/api/audit?limit=100")]);
     el.innerHTML = header("Sistema", "Escola, privacidade, desempenho, senha e registro de atividades") + `
+      <section class="card form"><h2>Identidade da escola</h2>
+        <div class="ident">
+          <div class="ident-prev">${K.logo_v ? `<img src="/api/logo?v=${K.logo_v}" alt="Logo atual da escola">` : `<span class="muted">Sem logo</span>`}</div>
+          <div class="ident-txt"><p class="muted" style="margin:0">A logo aparece no menu lateral e na tela de entrada. Use PNG com fundo transparente, de preferência quadrada.</p>
+            <div class="btns"><label class="btn"><input type="file" id="lg_f" accept="image/png,image/jpeg,image/webp" class="vh">${K.logo_v ? "Trocar logo" : "Enviar logo"}</label>
+            ${K.logo_v ? `<button class="btn ghost danger" id="lg_rm">Remover</button>` : ""}<span class="err" id="lg_err" role="status"></span></div></div>
+        </div></section>
+      <a class="linha-ajuste" href="#ia">
+        <span class="la-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+        <span class="la-t"><b>Inteligência artificial</b><small>Conexão, modelos e modo de análise de cada analítico</small></span>
+        <span class="la-lock">${cadeado}Senha própria</span>
+        <svg class="la-seta" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       <section class="card form"><h2>Escola e privacidade</h2><div class="fgrid">
         <label class="fld"><span>Nome da escola</span><input type="text" id="g_nome" value="${esc(g.escola)}"></label>
         <label class="fld"><span>Guardar quadros e áudio dos alertas por (horas)</span><input type="number" id="g_ret" min="1" value="${g.retencao_horas}"></label></div>
@@ -952,6 +978,15 @@ PAGES.geral = {
         <div class="btns"><button class="btn pri" id="p_sv">Trocar senha</button><span id="p_res" class="err" role="status"></span></div></section>
       <section class="card"><h2 style="margin-bottom:8px">Registro de atividades</h2><div class="scroll" style="max-height:360px"><table><thead><tr><th>Quando</th><th>Ação</th><th>Detalhe</th></tr></thead>
         <tbody>${au.map(r=>`<tr><td>${dthm(r.ts)}</td><td>${esc(r.acao)}</td><td class="muted">${esc(r.detalhe)}</td></tr>`).join("")}</tbody></table></div></section>`;
+    $("#lg_f").onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const fd = new FormData(); fd.append("arquivo", f);
+      $("#lg_err").textContent = "Enviando...";
+      const r = await fetch("/api/logo", {method:"POST", body:fd});
+      if (!r.ok) { $("#lg_err").textContent = ((await r.json().catch(()=>({}))).detail) || "Não foi possível enviar a imagem."; return; }
+      await loadKpis(); toast("Logo atualizada."); this.mount(el);
+    };
+    const rm = $("#lg_rm"); if (rm) rm.onclick = async () => { await api("/api/logo", {method:"DELETE"}); await loadKpis(); toast("Logo removida."); this.mount(el); };
     $("#g_sv").onclick = async () => { await api("/api/settings/geral", {method:"PUT", body:{escola:$("#g_nome").value.trim(), retencao_horas:+$("#g_ret").value, modo_sombra:$("#g_sombra").checked,
       salvar_video:$("#g_vid").checked, video_pre_s:+$("#g_pre").value, video_pos_s:+$("#g_pos").value, video_fps:+$("#g_vfps").value, video_largura:+$("#g_vw").value}}); toast("Salvo."); loadKpis(); };
     $("#m_sv").onclick = async () => { await api("/api/settings/motor", {method:"PUT", body:{device:$("#m_dev").value, modelo_pose:$("#m_pose").value.trim(), modelo_objetos:$("#m_obj").value.trim(),

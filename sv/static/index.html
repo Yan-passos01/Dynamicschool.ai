@@ -5,37 +5,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dynamicschool.ai</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/app.css?v=ds1">
+<link rel="stylesheet" href="/static/app.css?v=ap1">
 </head>
 <body>
 <div class="app">
 <nav class="side" aria-label="Principal">
-  <div class="logo">
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#0B5E72"/><path d="M9.5 8.5h4.5a6.5 6.5 0 0 1 0 13H9.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>
-    <span>dynamicschool.ai</span>
-  </div>
+  <a class="marca" href="#geral" title="Trocar a logo da escola em Sistema">
+    <span class="marca-img"><img id="logoEscola" alt="" hidden><svg id="logoPadrao" width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="var(--marca)"/><path d="M9.5 8.5h4.5a6.5 6.5 0 0 1 0 13H9.5z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+    <span class="marca-txt"><b id="nomeEscola">dynamicschool.ai</b><small>dynamicschool.ai</small></span>
+  </a>
   <div class="menu" id="menu">
     <div class="grp">Operação</div>
-    <a href="#alertas" data-p="alertas"><span>Alertas</span><span class="badge hide" id="bAlert"></span></a>
-    <a href="#acesso" data-p="acesso"><span>Entradas e saídas</span><span class="badge hide" id="bAcc"></span></a>
-    <a href="#aovivo" data-p="aovivo"><span>Ao vivo</span></a>
+    <a href="#alertas" data-p="alertas"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="t">Alertas</span><span class="badge hide" id="bAlert"></span></a>
+    <a href="#acesso" data-p="acesso"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3"/><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/></svg><span class="t">Entradas e saídas</span><span class="badge hide" id="bAcc"></span></a>
+    <a href="#aovivo" data-p="aovivo"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="14" height="12" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3"/></svg><span class="t">Ao vivo</span></a>
     <div class="grp">Cadastro</div>
-    <a href="#cameras" data-p="cameras"><span>Câmeras</span></a>
-    <a href="#terminais" data-p="terminais"><span>Terminais</span></a>
-    <a href="#alunos" data-p="alunos"><span>Alunos</span></a>
+    <a href="#cameras" data-p="cameras"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7.5 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.5z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="t">Câmeras</span></a>
+    <a href="#terminais" data-p="terminais"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a4 4 0 0 1 7 0"/></svg><span class="t">Terminais</span></a>
+    <a href="#alunos" data-p="alunos"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span class="t">Alunos</span></a>
     <div class="grp">Ajustes</div>
-    <a href="#ia" data-p="ia"><span>Inteligência artificial</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="protegida por senha"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
-    <a href="#mensageria" data-p="mensageria"><span>Mensagens</span></a>
-    <a href="#geral" data-p="geral"><span>Sistema</span></a>
+    <a href="#mensageria" data-p="mensageria"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span class="t">Mensagens</span></a>
+    <a href="#geral" data-p="geral"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="t">Sistema</span></a>
   </div>
   <div class="rodape"><div id="rodape"></div><button id="sair" type="button">Sair</button></div>
 </nav>
 <main id="main"></main>
 </div>
 <div id="modal"></div>
-<script src="/static/app.js?v=ds1"></script>
-<script src="/static/vivo.js?v=ds1"></script>
+<script src="/static/app.js?v=ap1"></script>
+<script src="/static/vivo.js?v=ap1"></script>
 </body>
 </html>
