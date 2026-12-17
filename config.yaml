@@ -1,4 +1,4 @@
-# MVP EPIC — configuração de inicialização
+# dynamicschool.ai — configuração de inicialização
 # Câmeras, terminais, alunos, IA, WhatsApp, Telegram e analíticos são cadastrados e editados NO PAINEL.
 # A seção cadastro_inicial só é lida na primeira execução (banco vazio), para já subir com a escola montada.
 

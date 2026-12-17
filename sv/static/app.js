@@ -1,4 +1,4 @@
-/* MVP EPIC — painel */
+/* dynamicschool.ai — painel */
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -268,7 +268,7 @@ PAGES.alertas = {
         ${canIA ? `<button class="btn sm" id="btnIA">${["vlm_confirmou","vlm_descartou","vlm_erro","vlm_limite"].includes(a.stage) ? "Reanalisar com IA" : "Analisar com IA"}</button>` : ""}</div>
       ${a.vlm_desc ? `<p style="margin:0;font-size:14px;line-height:1.5">${esc(a.vlm_desc)}</p>` : ""}
       ${a.vlm_reason ? `<p class="muted" style="margin:0">${esc(a.vlm_reason)}${a.vlm_model ? `, ${esc(a.vlm_model)}` : ""}</p>` : ""}</div>`;
-    const waTxt = `${K.marca || "MVP EPIC"}, ${(SEV[a.severity]||"").toUpperCase()}, ${a.camera_name}, ${hhmm(a.ts)}, ${a.title}. Verifique no painel.`;
+    const waTxt = `${K.marca || "dynamicschool.ai"}, ${(SEV[a.severity]||"").toUpperCase()}, ${a.camera_name}, ${hhmm(a.ts)}, ${a.title}. Verifique no painel.`;
     const ia1 = a.vlm_desc ? a.vlm_desc : (a.stage === "vlm_analisando" ? "A IA está analisando." : "");
     box.innerHTML = `
       <div class="dhead"><div style="min-width:0"><h2 class="dtit">${esc(a.title)}</h2>

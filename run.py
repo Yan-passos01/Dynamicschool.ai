@@ -1,4 +1,4 @@
-"""MVP EPIC — sobe o sistema completo: painel + API, câmeras, áudio, terminais faciais, IA e WhatsApp.
+"""dynamicschool.ai — sobe o sistema completo: painel + API, câmeras, áudio, terminais faciais, IA e WhatsApp.
 
   python run.py                  # usa config.yaml
   python run.py --sem-cameras    # só painel + terminais (útil para testar o acesso)

@@ -15,7 +15,7 @@ _IA_URL = _d("aHR0cHM6Ly9hcGkubGlxdWlkLmFpL29wZW5haS92MQ==")
 _IA_MODELS = {"modelo_video": _d("bGZtMy12bC0yYg=="), "modelo_audio": _d("bGZtMy1hdWRpby0yYg=="), "modelo_omni": _d("bGZtMy1vbW5pLTJi")}
 
 DEFAULTS = {
-    "geral": {"escola": "Escola Piloto", "marca": "MVP EPIC", "modo_sombra": True, "retencao_horas": 72,
+    "geral": {"escola": "Escola Piloto", "marca": "dynamicschool.ai", "modo_sombra": True, "retencao_horas": 72,
               "salvar_video": True, "video_pre_s": 8, "video_pos_s": 6, "video_fps": 10, "video_largura": 640},
     "ia": {
         "habilitada": False,
@@ -60,6 +60,8 @@ def get(section) -> dict:
     val = copy.deepcopy(DEFAULTS.get(section, {}))
     if row:
         val.update(json.loads(row["value"]))
+    if section == "geral" and val.get("marca") in (None, "", "MVP EPIC"):
+        val["marca"] = "dynamicschool.ai"
     if section == "ia":
         if val.get("provedor") not in ("nuvem", "local"):
             val["provedor"] = "nuvem"

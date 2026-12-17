@@ -57,7 +57,7 @@ def staff(alert_id):
     db.x("UPDATE alerts SET notified=1 WHERE id=?", (alert_id,))
     hora = time.strftime("%H:%M", time.localtime(a["ts"]))
     sev = {"critica": "CRÍTICA", "alta": "ALTA", "media": "MÉDIA", "baixa": "BAIXA"}.get(a["severity"], a["severity"].upper())
-    marca = settings.get("geral").get("marca", "MVP EPIC")
+    marca = settings.get("geral").get("marca", "dynamicschool.ai")
     text = f"{marca} · {sev} · {a['camera_name']} · {hora} · {a['title']}. Verifique no painel."
     chans = _channels("equipe")
     if "whatsapp" in chans:

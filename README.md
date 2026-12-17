@@ -1,4 +1,4 @@
-# MVP EPIC
+# dynamicschool.ai
 
 Segurança escolar com câmeras RTSP, áudio das salas, terminais faciais Control iD e avisos por WhatsApp e Telegram.
 Todo analítico funciona em duas etapas:

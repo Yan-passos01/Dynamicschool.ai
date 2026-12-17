@@ -20,7 +20,7 @@ from . import audio as audio_mod
 from .audio import ASR_STATUS
 from .video import ENGINE, WORKERS, mask
 
-app = FastAPI(title="MVP EPIC", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="dynamicschool.ai", docs_url=None, redoc_url=None, openapi_url=None)
 STATIC = config.BASE / "sv" / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 PUBLIC = ("/login", "/api/login", "/static/", "/api/notifications/", "/api/whatsapp/webhook")
@@ -113,7 +113,7 @@ def kpis():
     return {
         "escola": g.get("escola"), "modo_sombra": bool(g.get("modo_sombra", True)),
         "senha_padrao": bool(settings.auth().get("padrao")),
-        "marca": g.get("marca", "MVP EPIC"), "video_pre_s": g.get("video_pre_s", 8), "video_pos_s": g.get("video_pos_s", 6), "senha_ia_padrao": bool(settings.auth().get("ia_padrao")),
+        "marca": g.get("marca", "dynamicschool.ai"), "video_pre_s": g.get("video_pre_s", 8), "video_pos_s": g.get("video_pos_s", 6), "senha_ia_padrao": bool(settings.auth().get("ia_padrao")),
         "ia": bool(ia.get("habilitada")), "ia_chave": bool(ia.get("api_key")),
         "asr": bool(settings.get("asr").get("habilitada")), "whatsapp_modo": wa.get("modo"),
         "mensageria": settings.get("mensageria"), "telegram": telegram.STATUS.get("estado"),
@@ -704,7 +704,7 @@ async def tg_test(req: Request):
     telegram.team_code()
     sent = 0
     for c in ([b["chat_id"]] if b.get("chat_id") else settings.get("telegram").get("equipe_chat_ids") or []):
-        st, _ = telegram.send(c, f"Teste do {settings.get('geral').get('marca', 'MVP EPIC')}: canal funcionando.", tipo="teste")
+        st, _ = telegram.send(c, f"Teste do {settings.get('geral').get('marca', 'dynamicschool.ai')}: canal funcionando.", tipo="teste")
         sent += st == "enviada"
     return {"ok": True, "bot": me.get("username"), "enviados": sent}
 

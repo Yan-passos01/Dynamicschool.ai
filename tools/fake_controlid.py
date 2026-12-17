@@ -24,7 +24,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--porta", type=int, default=8081)
 ap.add_argument("--intervalo", type=float, default=12)
 ap.add_argument("--csv", default=str(Path(__file__).resolve().parent.parent / "data" / "alunos.csv"))
-ap.add_argument("--monitor", default="", help="URL do MVP EPIC para modo Monitor (push)")
+ap.add_argument("--monitor", default="", help="URL do dynamicschool.ai para modo Monitor (push)")
 args = ap.parse_args()
 
 users = []
