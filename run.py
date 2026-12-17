@@ -8,15 +8,38 @@ os caminhos de dados e o cadastro inicial (usado apenas na primeira execução, 
 """
 import argparse
 import logging
+import os
+import signal
+import socket
+import subprocess
+import sys
 import threading
+import webbrowser
 
-import uvicorn
+os.environ.setdefault("OPENCV_LOG_LEVEL", "OFF")  # sem avalanche de avisos quando a webcam está fechada
+
+_FALTANDO = []
+for _mod, _pip in [("fastapi", "fastapi"), ("uvicorn", "uvicorn"), ("multipart", "python-multipart"), ("yaml", "pyyaml"),
+                   ("requests", "requests"), ("numpy", "numpy"), ("cv2", "opencv-python"), ("ultralytics", "ultralytics")]:
+    try:
+        __import__(_mod)
+    except ImportError:
+        _FALTANDO.append(_pip)
+if _FALTANDO:
+    print("\nFaltam bibliotecas: " + ", ".join(_FALTANDO))
+    print("Rode na pasta do projeto:  ./iniciar.sh   (ou: pip install -r requirements.txt)\n")
+    sys.exit(1)
+
+import uvicorn  # noqa: E402
 
 from sv import config
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--config")
 ap.add_argument("--sem-cameras", action="store_true")
+ap.add_argument("--porta", type=int, help="porta do painel (padrão: a do config.yaml)")
+ap.add_argument("--sem-navegador", action="store_true", help="não abre o navegador sozinho")
+ap.add_argument("--manter-ligado", action="store_true", help="não encerra quando a aba do painel é fechada (monitoramento 24 h)")
 args = ap.parse_args()
 config.load(args.config)
 
@@ -68,13 +91,57 @@ if not args.sem_cameras:
 cams = db.cameras(only_enabled=True)
 log.info("%d câmeras ativas, %d terminais, IA %s", len(cams), len(db.devices(only_enabled=True)),
          "ligada" if settings.get("ia").get("habilitada") else "desligada")
-port = int(config.get("servidor", "port", default=8000))
-log.info("Painel: http://localhost:%d", port)
+host = config.get("servidor", "host", default="0.0.0.0")
+port = args.porta or int(config.get("servidor", "port", default=8000))
+
+
+def _livre(p):
+    # no macOS outro programa pode estar só em 127.0.0.1: testa conectando, além de tentar reservar a porta
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as c_:
+        c_.settimeout(0.3)
+        if c_.connect_ex(("127.0.0.1", p)) == 0:
+            return False
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s_:
+        try:
+            s_.bind(("0.0.0.0" if host in ("0.0.0.0", "") else host, p))
+            return True
+        except OSError:
+            return False
+
+
+if not _livre(port):
+    pedida = port
+    port = next((p for p in range(pedida + 1, pedida + 50) if _livre(p)), None)
+    if port is None:
+        log.error("Portas %d a %d ocupadas. Feche outros programas ou use: python run.py --porta 8500", pedida, pedida + 49)
+        sys.exit(1)
+    log.warning("A porta %d já está em uso por outro programa. O painel vai abrir na porta %d.", pedida, port)
+
+url = f"http://localhost:{port}"
+log.info("Painel: %s", url)
 if settings.auth().get("padrao"):
     log.warning("Senha do painel ainda é a inicial do config.yaml. Troque em Sistema.")
 if settings.auth().get("ia_padrao"):
     log.warning("Senha da área de IA ainda é a inicial do config.yaml. Troque dentro da área de IA.")
+
+
+def abrir_navegador():
+    chrome = [p for p in ("/Applications/Google Chrome.app", os.path.expanduser("~/Applications/Google Chrome.app")) if os.path.exists(p)]
+    if sys.platform == "darwin" and chrome:
+        subprocess.Popen(["open", "-a", "Google Chrome", url])
+    else:
+        webbrowser.open(url)
+
+
+if not args.sem_navegador:
+    threading.Timer(2.5, abrir_navegador).start()
+from sv import abas  # noqa: E402
+if not args.manter_ligado:
+    abas.ATIVO = True
+    threading.Thread(target=abas.vigiar, args=(stop, lambda: os.kill(os.getpid(), signal.SIGINT)), daemon=True).start()
+    log.info("Ao fechar a aba do painel, o sistema se encerra. Para deixar ligado direto: ./iniciar.sh --manter-ligado")
+print(f"\n  Abra no navegador: {url}\n  Para parar: feche a aba do painel ou aperte Ctrl+C\n", flush=True)
 try:
-    uvicorn.run(app, host=config.get("servidor", "host", default="0.0.0.0"), port=port, log_level="warning")
+    uvicorn.run(app, host=host, port=port, log_level="warning")
 finally:
     stop.set()

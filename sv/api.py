@@ -23,7 +23,7 @@ from .video import ENGINE, WORKERS, mask
 app = FastAPI(title="dynamicschool.ai", docs_url=None, redoc_url=None, openapi_url=None)
 STATIC = config.BASE / "sv" / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-PUBLIC = ("/login", "/api/login", "/static/", "/api/notifications/", "/api/whatsapp/webhook")
+PUBLIC = ("/login", "/api/login", "/static/", "/api/aba/", "/api/notifications/", "/api/whatsapp/webhook")
 COOKIE = "epic_sessao"
 IA_COOKIE = "epic_ia"
 IA_PROTECTED = ("/api/settings/ia", "/api/settings/asr", "/api/ia/senha")
@@ -74,6 +74,28 @@ def logout():
     r = JSONResponse({"ok": True})
     r.delete_cookie(COOKIE)
     return r
+
+
+@app.post("/api/aba/ping")
+async def aba_ping(req: Request):
+    from . import abas
+    try:
+        b = json.loads((await req.body()) or b"{}")
+    except ValueError:
+        b = {}
+    abas.ping(b.get("id"), b.get("oculta"))
+    return {"ok": True}
+
+
+@app.post("/api/aba/fechar")
+async def aba_fechar(req: Request):
+    from . import abas
+    try:
+        b = json.loads((await req.body()) or b"{}")
+    except ValueError:
+        b = {}
+    abas.fechar(b.get("id"))
+    return {"ok": True}
 
 
 @app.get("/")

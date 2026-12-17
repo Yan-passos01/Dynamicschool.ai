@@ -9,3 +9,5 @@ lap>=0.5.12
 # transcrição local do áudio (escuta de palavras-chave):
 faster-whisper>=1.0
 rfdetr
+
+python-multipart>=0.0.9

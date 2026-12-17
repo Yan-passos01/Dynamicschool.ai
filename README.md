@@ -8,8 +8,10 @@ Todo analítico funciona em duas etapas:
 ## Instalar e rodar (Mac, sem Docker)
 
 ```bash
-brew install ffmpeg && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python run.py
+brew install ffmpeg && ./iniciar.sh
 ```
+
+O `iniciar.sh` cria o ambiente na primeira vez, instala o que faltar, impede o Mac de dormir e abre o navegador. Se a porta 8000 estiver ocupada por outro programa, o painel abre na próxima porta livre (o endereço aparece no terminal).
 
 Abra `http://localhost:8000` (ou `http://IP_DO_MAC:8000` na rede da escola).
 
